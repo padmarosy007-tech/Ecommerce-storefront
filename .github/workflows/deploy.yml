@@ -23,14 +23,16 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+        working-directory: ecommerce-store
 
       - name: Build project
         run: npm run build
+        working-directory: ecommerce-store
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ecommerce-store/dist
 
   deploy:
     needs: build
